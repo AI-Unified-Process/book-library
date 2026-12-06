@@ -78,6 +78,11 @@ to `docs/glossary.md`:
 - **Non-functional requirements** (performance, usability, maintainability), each measurable.
 - **Constraints** (the tech stack, the non-goals from the vision, …).
 
+A question you leave open, or one the skill cannot settle from the vision, goes into
+`docs/open_questions.md` as OQ-001, OQ-002, …, each on the requirement or glossary term it is about.
+The file appears only when there is such a question. The later skills read it, and the one that
+owns the element resolves it: `/requirements`, `/entity-model`, or `/use-case-spec`.
+
 Review the catalog before continuing; this is your last chance to course-correct cheaply.
 
 ## Step 3 — Build the Entity Model
@@ -110,10 +115,13 @@ The skill writes a PlantUML use case diagram to `docs/use_cases.puml` with the t
 - UC-001 Search catalog
 - UC-002 Borrow book
 - UC-003 Return book
-- UC-004 View active loans (Librarian)
-- UC-005 Manage catalog (Librarian)
-- UC-006 Manage members (Librarian)
-- UC-007 View my loans
+- UC-004 View my loans
+- UC-005 View active loans (Librarian)
+- UC-006 Manage catalog (Librarian)
+- UC-007 Manage members (Librarian)
+
+The skill numbers the use cases in the order of the requirements they realize, so the numbers
+follow your catalog; if your requirements come in another order, so do your use cases.
 
 Every requirement should land on at least one use case, and every use case should trace back to
 a requirement.
@@ -190,6 +198,13 @@ catalog. It is still empty: no use case adds books yet, and the production migra
 hold no demo data, so you see the empty-state message the spec names. The books arrive with the
 test data of the next step.
 
+> **Answered questions.** When you answer a gap in that one round, the skill builds your answer and
+> records it in `docs/open_questions.md` as `Answered`. The answer is in the code but not yet in the
+> specification, and `/spec-review` reports it as `OQ_UNRESOLVED` until it is. The skill therefore
+> hands off to `/use-case-spec UC-001` first: it writes the answers into the specification and sets
+> the questions to `Resolved`. Then go on with step 8, whose tests take the specification as their
+> oracle.
+
 ## Step 8 — Write the Use Case Tests
 
 ```
@@ -247,20 +262,24 @@ four layers, Browserless tests in the integration layer, and an end-to-end test.
 
 - Run `/use-case-coverage UC-001` to audit what you built against its specification. Every NFR and
   constraint on the use case's `**Requirements:**` line is a unit too: a limit a test can observe,
-  such as a response time, stays open until a test asserts it, and only then does the audit suggest
-  `Tested`. Link only the NFRs the use case has to prove; one that holds for the whole system, such as
-  sign-in, needs no link. The audit only suggests the next status: `Implemented` once every unit has
+  such as a maximum length or a required role, stays open until a test asserts it, and only then does
+  the audit suggest `Tested`. Link only the NFRs the use case has to prove; one that holds for the
+  whole system, such as sign-in, needs no link. Performance NFRs (a response time, a number of
+  concurrent users) are always system-wide: no functional test can measure them, so no use case links
+  them. An architecture decision realizes them, a load test your team runs verifies them, and you set
+  their status to `Verified` by hand. The audit only suggests the next status: `Implemented` once every unit has
   code, `Tested` once every unit has a test and the suite passes. You set the Status line yourself, as
   you did with `Approved`; no skill changes it, and `/requirements` then moves the statuses of the
   requirements the use case links.
 - Run the chain again for UC-002 Borrow book; it reuses `Book` and `Member` and adds rows to `Loan`.
   The seeded account `alice` has no `member` row yet, so its test data links a member of its own; to
-  borrow as alice in the running app, give her one in the test data or with UC-006 Manage members.
-- Continue with UC-003 Return book and the librarian-facing UC-004 View active loans.
-- Before UC-005 Manage catalog, decide what removing a book means once it has been borrowed: its
+  borrow as alice in the running app, give her one in the test data or with UC-007 Manage members.
+- Continue with UC-003 Return book, UC-004 View my loans, and the librarian-facing UC-005 View active
+  loans.
+- Before UC-006 Manage catalog, decide what removing a book means once it has been borrowed: its
   loans keep pointing at it, and the loan history has to stay. Either only a book that was never
   borrowed can be removed, or a book is withdrawn from the catalog instead of deleted; record the
-  choice with `/requirements` and `/entity-model` before you run `/use-case-spec UC-005`.
+  choice with `/requirements` and `/entity-model` before you run `/use-case-spec UC-006`.
 - Once a few use cases exist, run `/test-case UC-001 UC-002 UC-003` to write a TC-001 journey,
   automate it with `/test-case-implement TC-001`, and audit it with `/test-case-coverage TC-001`.
 

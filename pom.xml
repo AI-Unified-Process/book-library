@@ -16,7 +16,7 @@
 
     <properties>
         <java.version>25</java.version>
-        <vaadin.version>25.2.3</vaadin.version>
+        <vaadin.version>25.3.7</vaadin.version>
         <line-awesome.version>2.1.0</line-awesome.version>
 
         <jooq.version>3.21.6</jooq.version>
@@ -27,8 +27,8 @@
         <flyway-maven-plugin.version>13.0.0</flyway-maven-plugin.version>
         <groovy-maven-plugin.version>2.1.1</groovy-maven-plugin.version>
 
-        <playwright.version>1.61.0</playwright.version>
-        <dramafinder.version>1.1.0</dramafinder.version>
+        <playwright.version>1.63.0</playwright.version>
+        <dramafinder.version>2.0.1</dramafinder.version>
         <archunit.version>1.4.2</archunit.version>
         <jacoco.version>0.8.15</jacoco.version>
 
