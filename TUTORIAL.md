@@ -39,9 +39,9 @@ a use case spec, an entity model, and a stack file that names the skill for ever
 code it writes is grounded in your domain, not in a generic template.
 
 ```
-vision.md → /requirements → /entity-model
+vision.md → /requirements → /entity-model → /stack
   → /use-case-diagram → /use-case-spec → /spec-review
-  → /stack → /use-case-implement
+  → /use-case-implement
   → /use-case-test → /use-case-coverage
 ```
 
@@ -103,7 +103,34 @@ The `AppUser` entity (id, username, password_hash, role, created_at) is part of 
 its own section in the entity model; treat it as an external boundary that `member.user_id`
 references.
 
-## Step 4 — Draw the Use Case Diagram
+## Step 4 — Record the Architecture
+
+```
+/stack
+```
+
+The skill detects Flyway, jOOQ, Spring Boot, and Vaadin from the `pom.xml` and the source tree
+and writes `docs/architecture/stack.md`: the Layers table (migration `/flyway-schema`,
+persistence `/jooq-persistence`, service `/spring-service`, UI `/vaadin-flow-ui`, E2E
+`/vaadin-e2e-test`, plus the test skill of each layer), the Integration layer table (a use
+case offered through the UI is tested in the UI, whose Browserless tests run in process against the
+real database; one offered through the service alone, such as a scheduled job, in the service), the
+E2E scope, the
+module layout, and the commands.
+
+The skill detects the layers but not how many browser tests you want, so it asks one question: the
+E2E scope. Answer *Use cases and test cases*; step 8 then writes the browser test that step 9 runs. With
+*Test cases only*, `/use-case-test` writes no `UC001SearchCatalogIT`, and you ask for it with
+`/use-case-test UC-001 e2e`.
+
+> **Entry layers.** Every Book Library use case is offered through the UI, so the specifications will need
+> no `**Layers:**` line. In an app that also has a REST API, a use case offered through only one of
+> them says so with a line such as `**Layers:** UI`.
+
+The starter's [`docs/architecture.md`](docs/architecture.md) records the package-by-feature layout
+and that every feature has a service; `/stack` reads it as input and leaves it where it is.
+
+## Step 5 — Draw the Use Case Diagram
 
 ```
 /use-case-diagram
@@ -126,7 +153,7 @@ follow your catalog; if your requirements come in another order, so do your use 
 Every requirement should land on at least one use case, and every use case should trace back to
 a requirement.
 
-## Step 5 — Write the First Use Case Specification
+## Step 6 — Write the First Use Case Specification
 
 ```
 /use-case-spec UC-001
@@ -148,33 +175,6 @@ and business rules (BR-001, …). It starts with `Status: Draft`.
 > that every reference resolves and that the use case agrees with the requirements, the entity
 > model, and the other use cases. It only reports; fix the findings with `/use-case-spec` and
 > review again. Once the review is clean, set the Status line to `Approved`.
-
-## Step 6 — Record the Architecture
-
-```
-/stack
-```
-
-The skill detects Flyway, jOOQ, Spring Boot, and Vaadin from the `pom.xml` and the source tree
-and writes `docs/architecture/stack.md`: the Layers table (migration `/flyway-schema`,
-persistence `/jooq-persistence`, service `/spring-service`, UI `/vaadin-flow-ui`, E2E
-`/vaadin-e2e-test`, plus the test skill of each layer), the Integration layer table (a use
-case offered through the UI is tested in the UI, whose Browserless tests run in process against the
-real database; one offered through the service alone, such as a scheduled job, in the service), the
-E2E scope, the
-module layout, and the commands.
-
-The skill detects the layers but not how many browser tests you want, so it asks one question: the
-E2E scope. Answer *Use cases and test cases*; step 8 then writes the browser test that step 9 runs. With
-*Test cases only*, `/use-case-test` writes no `UC001SearchCatalogIT`, and you ask for it with
-`/use-case-test UC-001 e2e`.
-
-> **Entry layers.** Every Book Library use case is offered through the UI, so the specifications need
-> no `**Layers:**` line. In an app that also has a REST API, a use case offered through only one of
-> them says so with a line such as `**Layers:** UI`.
-
-The starter's [`docs/architecture.md`](docs/architecture.md) records the package-by-feature layout
-and that every feature has a service; `/stack` reads it as input and leaves it where it is.
 
 ## Step 7 — Implement the Use Case
 
@@ -252,7 +252,7 @@ A documented vision and requirements catalog, an entity model and use case diagr
 whole app, a stack file of the layers, and for UC-001 a spec, a migration, an implementation across
 four layers, Browserless tests in the integration layer, and an end-to-end test.
 
-- **Add the next use case:** steps 5, 7, 8, 9. When it needs new tables or columns,
+- **Add the next use case:** steps 6, 7, 8, 9. When it needs new tables or columns,
   `/use-case-implement` adds a new `V003__…` migration as its first layer.
 - **Change an existing use case:** edit the specification, then re-run steps 7, 8, and 9; the skills
   reconcile the existing code and tests instead of adding second ones. Never edit a migration that

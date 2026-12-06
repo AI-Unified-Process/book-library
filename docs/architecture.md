@@ -30,8 +30,9 @@ For the Book Library that means:
 
 - **Catalog search** → `SearchCatalogView` calls `BookService`, which reads through
   `BookRepository`.
-- **Borrow / return** → the loan views call `LoanService`, which checks "is a copy
-  available" and orchestrates `LoanRepository` and `BookRepository` in one transaction.
+- **Borrow / return** → the loan views call `LoanService`, which enforces the business
+  rules of the loan use cases and orchestrates `LoanRepository` and `BookRepository` in
+  one transaction.
 
 ## Why
 
@@ -74,9 +75,9 @@ same aggregate.
 
 ## Rules
 
-1. **No feature-to-feature imports from `ui` to another feature's `domain`.** If a view
+1. **A view uses another feature only through that feature's service.** If a view
    in `catalog/ui` needs loan data, it goes through a service exposed by `loan/domain`,
-   not directly into a `loan/ui` class.
+   not directly into a `loan/ui` class or a `loan/domain` repository.
 2. **`ui` may depend on `domain` within the same feature; `domain` must not depend on
    `ui`.** This keeps the data layer headless and testable without Vaadin.
 3. **Views go through the service.** A view never injects a repository; mixed access
@@ -174,6 +175,8 @@ the navigation in `MainLayout` does not need its own access checks.
 
 ## Enforcement
 
-ArchUnit tests enforce the package rules above. They live in `ArchitectureTest` in the
+ArchUnit tests enforce part of the rules above. They live in `ArchitectureTest` in the
 root test package and run as part of `./mvnw test`, so a violation breaks the build instead
-of relying on review discipline.
+of relying on review discipline. They check three things: no class outside `ui` accesses a
+`ui` package (rule 2), `core` does not access the feature packages, and only `ui` and
+`security` use Vaadin. The other rules, among them rules 1 and 3, are checked in review.
