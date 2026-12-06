@@ -175,8 +175,6 @@ the navigation in `MainLayout` does not need its own access checks.
 
 ## Enforcement
 
-ArchUnit tests enforce part of the rules above. They live in `ArchitectureTest` in the
+ArchUnit tests enforce the package rules above. They live in `ArchitectureTest` in the
 root test package and run as part of `./mvnw test`, so a violation breaks the build instead
-of relying on review discipline. They check three things: no class outside `ui` accesses a
-`ui` package (rule 2), `core` does not access the feature packages, and only `ui` and
-`security` use Vaadin. The other rules, among them rules 1 and 3, are checked in review.
+of relying on review discipline.
