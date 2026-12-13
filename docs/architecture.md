@@ -140,7 +140,8 @@ and My loans are for members only. Search catalog is the one view both roles sha
 In code:
 
 - `@RolesAllowed({"MEMBER", "LIBRARIAN"})` on the views both roles use (Search catalog).
-- `@RolesAllowed("MEMBER")` on member-only views (Borrow book, Return book, My loans).
+  Borrow book is an action in that view, offered to members only.
+- `@RolesAllowed("MEMBER")` on member-only views (Return book, My loans).
 - `@RolesAllowed("LIBRARIAN")` on librarian-only views.
 - `@AnonymousAllowed` only on the login view (and on `MainLayout`, so the layout can
   render the login link; the layout is no route).
@@ -158,8 +159,10 @@ the navigation in `MainLayout` does not need its own access checks.
   directly (no Vaadin), so it can be injected from `domain` code as well as views.
 - User-scoped logic inside a feature (e.g. "a member sees only their own loans") lives in that feature's `domain` layer and reads the
   current `app_user.id` via `CurrentUser`, then joins through `member.user_id` when it
-  needs the member. Views do not branch on roles; they call a service method that
-  already scopes the query.
+  needs the member. Views do not branch on roles for their data; they call a service
+  method that already scopes the query. A shared view may show an action only to the
+  role that can use it (the Borrow button of Search catalog is for members); the
+  service still checks the role.
 
 ### Why this shape
 
