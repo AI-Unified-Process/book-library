@@ -4,6 +4,9 @@ import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
@@ -63,6 +66,25 @@ class ArchitectureTest {
 			.accessClassesThat()
 			.resideInAnyPackage("com.vaadin..")
 			.check(classes);
+	}
+
+	@Test
+	void feature_ui_does_not_use_the_ui_of_another_feature() {
+		for (String feature : List.of("catalog", "loan", "member")) {
+			noClasses().that()
+				.resideInAPackage(".." + feature + ".ui..")
+				.should()
+				.dependOnClassesThat()
+				.resideInAnyPackage(Stream.of("catalog", "loan", "member")
+					.filter(other -> !other.equals(feature))
+					.map(other -> ".." + other + ".ui..")
+					.toArray(String[]::new))
+				.because("architecture.md, Rules 1: a view reaches another feature "
+						+ "only through its domain service (NFR-010, ADR-002)")
+				// member has no ui package until UC-007 Manage Members is built
+				.allowEmptyShould(true)
+				.check(classes);
+		}
 	}
 
 }
