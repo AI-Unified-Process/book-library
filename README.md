@@ -1,5 +1,11 @@
 # Book Library
 
+> **This is the `complete` branch: the reference state of the Book Library.** It holds every document, the code, and
+> the tests as the book *The Ultimate Guide to the AI Unified Process* shows them at release 1.0 (end of chapter 16):
+> UC-001 Search Catalog, UC-002 Borrow Book, and UC-003 Return Book are specified, implemented, tested, and accepted.
+> Use it to compare your own run with the book. Your agent will word things differently; the structure, the ids, and
+> the tested behavior should match. To follow the tutorial from the start, use the `main` branch.
+
 The **Book Library** is the reference example project for the
 [AI Unified Process](https://unifiedprocess.ai) tutorial. It is built step by step throughout
 the tutorial to demonstrate how to drive a real Vaadin and jOOQ application from requirements
