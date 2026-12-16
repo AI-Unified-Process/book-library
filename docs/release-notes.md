@@ -1,16 +1,16 @@
 # Release Notes
 
-## 1.0.0 (2026-11-30)
+## 1.0.0 — 2026-11-30
 
 First release.
 
 ### New
 
-- **Search Catalog**: Find a book by its title, its author, or its ISBN, and see right
+- **Search Catalog** — Find a book by its title, its author, or its ISBN, and see right
   away how many copies are available. Members and librarians can search. (UC-001)
-- **Borrow Book**: Borrow an available book to take it home. You can have up to five
+- **Borrow Book** — Borrow an available book to take it home. You can have up to five
   books at home at the same time, and one copy of each book. (UC-002)
-- **Return Book**: Return a book you borrowed, so that other members can borrow it.
+- **Return Book** — Return a book you borrowed, so that other members can borrow it.
   The library keeps the loan in its history. (UC-003)
 
 ### Requirements delivered

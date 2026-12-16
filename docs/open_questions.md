@@ -193,6 +193,17 @@ overview of active loans (UC-005).
 **Answered by:** R. Brunner, 2026-10-14  
 **Resolved in:** UC-003 BR-002  
 
+## OQ-016: Does an ISBN typed with hyphens match a book?
+
+**Element:** UC-001 BR-001  
+**Raised by:** M. Keller, 2026-10-13  
+**Blocking:** No  
+**Status:** Withdrawn  
+**Withdrawn:** Duplicate of OQ-011.  
+
+Members copy the ISBN from a publisher's website, where it is written with hyphens (978-3-16-148410-0). The catalog
+stores the 13 digits without hyphens.
+
 ## OQ-017: Can a signed-in member without a member record borrow a book?
 
 **Element:** UC-002  
