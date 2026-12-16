@@ -1,0 +1,31 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Member" as member
+actor "Librarian" as librarian
+
+rectangle "Book Library" {
+    usecase "UC-001\nSearch Catalog" as UC001 #LightGreen
+    usecase "UC-002\nBorrow Book" as UC002 #LightGreen
+    usecase "UC-003\nReturn Book" as UC003 #LightGreen
+    usecase "UC-004\nView My Loans" as UC004
+    usecase "UC-005\nView Active Loans" as UC005
+    usecase "UC-006\nManage Catalog" as UC006
+    usecase "UC-007\nManage Members" as UC007
+}
+
+member --> UC001
+member --> UC002
+member --> UC003
+member --> UC004
+
+librarian --> UC001
+librarian --> UC005
+librarian --> UC006
+librarian --> UC007
+
+legend right
+  |<#LightGreen>| Status: Done |
+endlegend
+
+@enduml

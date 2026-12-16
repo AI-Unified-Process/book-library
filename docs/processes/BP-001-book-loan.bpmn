@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_BP-001" targetNamespace="http://bpmn.io/schema/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI">
+  <bpmn:collaboration id="Collaboration_BP-001">
+    <bpmn:participant id="Participant_BookLibrary" name="Book Library" processRef="BP-001" />
+  </bpmn:collaboration>
+  <bpmn:process id="BP-001" name="Book Loan" isExecutable="false">
+    <bpmn:documentation>Goal: A member finds a book, borrows a copy, and brings it back, so that other members can borrow it.
+Trigger: A member wants a book.
+Requirements: FR-001, FR-002, FR-003, FR-004
+Status: Draft</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_BP-001">
+      <bpmn:lane id="Lane_Member" name="Member">
+        <bpmn:flowNodeRef>StartEvent_BookWanted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_SearchCatalog</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_BorrowBook</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_LoanRecorded</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_BookBroughtBack</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_ReturnBook</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_BookReturned</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_NoLoan</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_BookWanted" name="Book wanted" />
+    <bpmn:userTask id="Activity_SearchCatalog" name="UC-001 Search Catalog" />
+    <bpmn:userTask id="Activity_BorrowBook" name="UC-002 Borrow Book" />
+    <bpmn:exclusiveGateway id="Gateway_LoanRecorded" name="Loan recorded?" />
+    <bpmn:intermediateCatchEvent id="Event_BookBroughtBack" name="Book brought back">
+      <bpmn:messageEventDefinition id="MessageEventDefinition_BookBroughtBack" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Activity_ReturnBook" name="UC-003 Return Book" />
+    <bpmn:endEvent id="EndEvent_BookReturned" name="Book returned" />
+    <bpmn:endEvent id="EndEvent_NoLoan" name="No loan" />
+    <bpmn:sequenceFlow id="Flow_BookWanted" sourceRef="StartEvent_BookWanted" targetRef="Activity_SearchCatalog" />
+    <bpmn:sequenceFlow id="Flow_BookFound" sourceRef="Activity_SearchCatalog" targetRef="Activity_BorrowBook" />
+    <bpmn:sequenceFlow id="Flow_BorrowAttempted" sourceRef="Activity_BorrowBook" targetRef="Gateway_LoanRecorded" />
+    <bpmn:sequenceFlow id="Flow_LoanRecorded_Yes" name="yes" sourceRef="Gateway_LoanRecorded" targetRef="Event_BookBroughtBack" />
+    <bpmn:sequenceFlow id="Flow_LoanRecorded_No" name="no" sourceRef="Gateway_LoanRecorded" targetRef="EndEvent_NoLoan" />
+    <bpmn:sequenceFlow id="Flow_BookBroughtBack" sourceRef="Event_BookBroughtBack" targetRef="Activity_ReturnBook" />
+    <bpmn:sequenceFlow id="Flow_Returned" sourceRef="Activity_ReturnBook" targetRef="EndEvent_BookReturned" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_BP-001">
+      <bpmndi:BPMNShape id="Participant_BookLibrary_di" bpmnElement="Participant_BookLibrary" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1128" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Member_di" bpmnElement="Lane_Member" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1098" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_BookWanted_di" bpmnElement="StartEvent_BookWanted">
+        <dc:Bounds x="302" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_SearchCatalog_di" bpmnElement="Activity_SearchCatalog">
+        <dc:Bounds x="420" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_BorrowBook_di" bpmnElement="Activity_BorrowBook">
+        <dc:Bounds x="570" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_LoanRecorded_di" bpmnElement="Gateway_LoanRecorded" isMarkerVisible="true">
+        <dc:Bounds x="745" y="115" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_BookBroughtBack_di" bpmnElement="Event_BookBroughtBack">
+        <dc:Bounds x="902" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_ReturnBook_di" bpmnElement="Activity_ReturnBook">
+        <dc:Bounds x="1020" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_BookReturned_di" bpmnElement="EndEvent_BookReturned">
+        <dc:Bounds x="1202" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_NoLoan_di" bpmnElement="EndEvent_NoLoan">
+        <dc:Bounds x="902" y="242" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_BookWanted_di" bpmnElement="Flow_BookWanted">
+        <di:waypoint x="338" y="140" />
+        <di:waypoint x="420" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_BookFound_di" bpmnElement="Flow_BookFound">
+        <di:waypoint x="520" y="140" />
+        <di:waypoint x="570" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_BorrowAttempted_di" bpmnElement="Flow_BorrowAttempted">
+        <di:waypoint x="670" y="140" />
+        <di:waypoint x="745" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_LoanRecorded_Yes_di" bpmnElement="Flow_LoanRecorded_Yes">
+        <di:waypoint x="795" y="140" />
+        <di:waypoint x="902" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_LoanRecorded_No_di" bpmnElement="Flow_LoanRecorded_No">
+        <di:waypoint x="770" y="165" />
+        <di:waypoint x="770" y="260" />
+        <di:waypoint x="902" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_BookBroughtBack_di" bpmnElement="Flow_BookBroughtBack">
+        <di:waypoint x="938" y="140" />
+        <di:waypoint x="1020" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Returned_di" bpmnElement="Flow_Returned">
+        <di:waypoint x="1120" y="140" />
+        <di:waypoint x="1202" y="140" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
