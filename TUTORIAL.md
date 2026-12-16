@@ -139,13 +139,13 @@ and that every feature has a service; `/stack` reads it as input and leaves it w
 The skill writes a PlantUML use case diagram to `docs/use_cases.puml` with the two actors
 (**Member**, **Librarian**) and their use cases:
 
-- UC-001 Search catalog
-- UC-002 Borrow book
-- UC-003 Return book
-- UC-004 View my loans
-- UC-005 View active loans (Librarian)
-- UC-006 Manage catalog (Librarian)
-- UC-007 Manage members (Librarian)
+- UC-001 Search Catalog
+- UC-002 Borrow Book
+- UC-003 Return Book
+- UC-004 View My Loans
+- UC-005 View Active Loans (Librarian)
+- UC-006 Manage Catalog (Librarian)
+- UC-007 Manage Members (Librarian)
 
 The skill numbers the use cases in the order of the requirements they realize, so the numbers
 follow your catalog; if your requirements come in another order, so do your use cases.
@@ -159,7 +159,7 @@ a requirement.
 /use-case-spec UC-001
 ```
 
-Pick the use case that **unblocks the others** first: UC-001 Search catalog has no preconditions
+Pick the use case that **unblocks the others** first: UC-001 Search Catalog has no preconditions
 and produces the data structures UC-002 needs. The skill writes
 `docs/use_cases/UC-001-search-catalog.md` with the actors, the trigger, the requirements it links,
 preconditions, the main success scenario, alternative flows, success and failure postconditions,
@@ -271,12 +271,12 @@ four layers, Browserless tests in the integration layer, and an end-to-end test.
   code, `Tested` once every unit has a test and the suite passes. You set the Status line yourself, as
   you did with `Approved`; no skill changes it, and `/requirements` then moves the statuses of the
   requirements the use case links.
-- Run the chain again for UC-002 Borrow book; it reuses `Book` and `Member` and adds rows to `Loan`.
+- Run the chain again for UC-002 Borrow Book; it reuses `Book` and `Member` and adds rows to `Loan`.
   The seeded account `alice` has no `member` row yet, so its test data links a member of its own; to
-  borrow as alice in the running app, give her one in the test data or with UC-007 Manage members.
-- Continue with UC-003 Return book, UC-004 View my loans, and the librarian-facing UC-005 View active
-  loans.
-- Before UC-006 Manage catalog, decide what removing a book means once it has been borrowed: its
+  borrow as alice in the running app, give her one in the test data or with UC-007 Manage Members.
+- Continue with UC-003 Return Book, UC-004 View My Loans, and the librarian-facing UC-005 View Active
+  Loans.
+- Before UC-006 Manage Catalog, decide what removing a book means once it has been borrowed: its
   loans keep pointing at it, and the loan history has to stay. Either only a book that was never
   borrowed can be removed, or a book is withdrawn from the catalog instead of deleted; record the
   choice with `/requirements` and `/entity-model` before you run `/use-case-spec UC-006`.

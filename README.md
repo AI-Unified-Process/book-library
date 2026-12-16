@@ -13,9 +13,9 @@ to running code with the help of AI-assisted, disciplined engineering.
 
 ## About the AI Unified Process
 
-The [AI Unified Process](https://unifiedprocess.ai) (AIUP) is a lightweight, AI-assisted
+The [AI Unified Process](https://unifiedprocess.ai) is a lightweight, AI-assisted
 software process that combines proven practices from the Unified Process with modern AI tooling.
-Rather than letting an AI agent improvise, AIUP guides it through clearly defined artifacts:
+Rather than letting an AI agent improvise, the AI Unified Process guides it through clearly defined artifacts:
 
 1. **Requirements catalog** – functional requirements (user stories), non-functional requirements,
    and constraints, plus a glossary of the domain terms.
@@ -34,7 +34,7 @@ application.
 
 See [TUTORIAL.md](TUTORIAL.md) (or the [web version](https://unifiedprocess.ai/tutorial.html)) for
 the step-by-step walkthrough that builds the Book Library on top of this starter project using the
-AIUP skills end-to-end.
+skills of the AI Unified Process end-to-end.
 
 ## Technology Stack
 
