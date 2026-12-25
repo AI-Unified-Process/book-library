@@ -140,3 +140,7 @@ Once the JAR file is built, you can run it using `java -jar target/book-library-
 ### Playwright
 
 - Read the [documentation](https://playwright.dev).
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
