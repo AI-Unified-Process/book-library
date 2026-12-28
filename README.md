@@ -7,25 +7,28 @@ to running code with the help of AI-assisted, disciplined engineering.
 
 ## About the AI Unified Process
 
-The [AI Unified Process](https://unifiedprocess.ai) (AIUP) is a lightweight, AI-assisted
+The [AI Unified Process](https://unifiedprocess.ai) is a lightweight, AI-assisted
 software process that combines proven practices from the Unified Process with modern AI tooling.
-Rather than letting an AI agent improvise, AIUP guides it through clearly defined artifacts:
+Rather than letting an AI agent improvise, the AI Unified Process guides it through clearly defined artifacts:
 
 1. **Requirements catalog** – functional requirements (user stories), non-functional requirements,
-   and constraints.
-2. **Use case specifications** – detailed scenarios with main and alternative flows.
+   and constraints, plus a glossary of the domain terms.
+2. **Entity model** – Mermaid ER diagram with attributes and validation rules.
 3. **Use case diagram** – PlantUML overview of actors and system boundaries.
-4. **Entity model** – Mermaid ER diagram with attributes and validation rules.
-5. **Flyway migrations** – versioned SQL scripts derived from the entity model.
-6. **Implementation** – Vaadin views and jOOQ data access generated from the use cases.
-7. **Tests** – Browserless UI unit tests and Playwright end-to-end tests.
+4. **Use case specifications** – detailed scenarios with main and alternative flows.
+5. **Stack file** – which layer skill builds and tests each technical layer.
+6. **Flyway migrations** – versioned SQL scripts derived from the entity model.
+7. **Implementation** – Vaadin views, services, and jOOQ data access generated from the use cases.
+8. **Tests** – Browserless UI unit tests and Playwright end-to-end tests.
 
-Each step has a dedicated skill in the `aiup-core` and `aiup-vaadin-jooq` plugins. The tutorial
+Each step has a dedicated skill in `aiup-core` and the layer plugins `aiup-flyway`, `aiup-jooq`,
+`aiup-spring-boot`, and `aiup-vaadin`. The tutorial
 walks through using them in order to grow the Book Library from a blank canvas into a working
 application.
 
-See [TUTORIAL.md](TUTORIAL.md) for the step-by-step walkthrough that builds **SimpleLibrary** on
-top of this starter project using the AIUP skills end-to-end.
+See [TUTORIAL.md](TUTORIAL.md) (or the [web version](https://unifiedprocess.ai/tutorial.html)) for
+the step-by-step walkthrough that builds the Book Library on top of this starter project using the
+skills of the AI Unified Process end-to-end.
 
 ## Technology Stack
 
@@ -36,7 +39,7 @@ top of this starter project using the AIUP skills end-to-end.
 - [Flyway](https://flywaydb.org) for schema migrations
 - [Testcontainers](https://testcontainers.com) for jOOQ code generation and integration tests
 - [Vaadin Browserless Testing](https://vaadin.com/docs/latest/flow/testing/browserless) for UI unit tests
-- [Playwright](https://playwright.dev) with [Mopo](https://github.com/viritin/mopo) for E2E tests
+- [Playwright](https://playwright.dev) with [Drama Finder](https://github.com/parttio/dramafinder) for E2E tests
 - [ArchUnit](https://www.archunit.org) for architectural rules
 
 ## Running the Application
@@ -45,7 +48,11 @@ Before running the application, the jOOQ metamodel has to be generated using the
 
     ./mvnw compile
 
-Then you can run the application with a database started by Testcontainers from your IDE using the `TestApplication`.
+Then you can run the application with a database started by Testcontainers from your IDE using the `TestApplication`,
+or from the command line with `./mvnw spring-boot:test-run`.
+`TestApplication` runs on the test classpath, so Flyway also applies the test data migrations of the use case tests
+(`src/test/resources/db/migration/R__*.sql`), and once the tutorial's tests exist the app shows the same books,
+members, and loans. The tests load them the same way, without any profile or `@TestPropertySource`.
 
 **Important:**
 This class uses the [Spring Boot Testcontainers support](https://spring.io/blog/2023/06/23/improved-testcontainers-support-in-spring-boot-3-1/), introduced with Spring Boot 3.1.
@@ -75,12 +82,11 @@ look it up through that id. The architecture and rationale are documented in
 
 ## Testing the Application
 
-There are two base classes:
+- `AbstractBrowserlessTest` is the base class for fast [browserless testing](https://vaadin.com/docs/latest/flow/testing/browserless), aka UI unit tests. It extends Vaadin's `SpringBrowserlessTest`, which sets up a Vaadin mock environment without a browser, against the real Spring context and a Testcontainers database.
+- End-to-end tests (`*IT`) extend Drama Finder's `AbstractBasePlaywrightIT`, which handles the browser lifecycle and Vaadin synchronization; annotate them with `@SpringBootTest(webEnvironment = RANDOM_PORT)` and `@Import(TestcontainersConfiguration.class)`. Run them with `./mvnw verify`.
 
-- `AbstractBrowserlessTest` can be used for fast [browserless testing](https://vaadin.com/docs/latest/flow/testing/browserless), aka UI unit test. It extends Vaadin's `SpringBrowserlessTest`, which sets up a Vaadin mock environment without a browser.
-- `PlaywrightIT` configures Playwright for E2E tests. This class uses SpringBootTest at a random port.
-
-The Playwright test uses [Mopo](https://github.com/viritin/mopo), which simplifies the testing of Vaadin applications with Playwright.
+The build formats the Java sources with [Spring Java Format](https://github.com/spring-io/spring-javaformat) on every
+build (`spring-javaformat:apply`), so code an AI agent writes never fails the build on formatting.
 
 ## Deploying to Production
 
@@ -96,7 +102,7 @@ Once the JAR file is built, you can run it using `java -jar target/book-library-
 
 - `core/ui/layout/MainLayout.java` contains the navigation setup using [App Layout](https://vaadin.com/docs/components/app-layout).
 - `core` package holds cross-cutting concerns: configuration, security, shared UI components.
-- Feature packages (e.g. `greeting`) follow a `ui` / `domain` split so each use case stays self-contained.
+- Feature packages (e.g. `catalog`, `loan`, `member`) follow a `ui` / `domain` split so each use case stays self-contained.
 - `src/main/resources/db/migration` contains the Flyway migrations that drive jOOQ code generation.
 - `src/main/resources/META-INF/resources` contains the custom CSS styles.
 
@@ -134,3 +140,7 @@ Once the JAR file is built, you can run it using `java -jar target/book-library-
 ### Playwright
 
 - Read the [documentation](https://playwright.dev).
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
