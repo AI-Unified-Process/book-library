@@ -16,13 +16,15 @@ public class LoginView extends LoginOverlay implements BeforeEnterObserver {
 	public LoginView() {
 		setAction("login");
 
-		var i18n = LoginI18n.createDefault();
+		var i18n = new LoginI18n();
 		var header = new LoginI18n.Header();
 		header.setTitle("Book Library");
 		header.setDescription("Sign in to browse the catalog and borrow books.");
 		i18n.setHeader(header);
 		i18n.setAdditionalInformation("Demo accounts — Librarian: librarian / librarian · Member: alice / alice");
 		setI18n(i18n);
+		// No password reset: the vision lists it as a non-goal.
+		setForgotPasswordButtonVisible(false);
 
 		setOpened(true);
 	}
