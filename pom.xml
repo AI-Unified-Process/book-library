@@ -43,7 +43,7 @@
         <jspecify.version>1.0.1</jspecify.version>
         <errorprone.version>2.50.0</errorprone.version>
         <nullaway.version>0.13.8</nullaway.version>
-        <spring-javaformat-maven-plugin.version>0.0.47</spring-javaformat-maven-plugin.version>
+        <spring-javaformat-maven-plugin.version>0.0.48</spring-javaformat-maven-plugin.version>
 
         <db.image>postgres:18-alpine</db.image>
         <db.username>ai.unified.process.demo.book.library</db.username>
