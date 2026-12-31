@@ -36,7 +36,7 @@
         <groovy-maven-plugin.version>2.1.1</groovy-maven-plugin.version>
 
         <archunit.version>1.5.1</archunit.version>
-        <playwright.version>1.63.0</playwright.version>
+        <playwright.version>1.66.1</playwright.version>
         <dramafinder.version>2.4.0</dramafinder.version>
         <jacoco.version>0.8.15</jacoco.version>
 
