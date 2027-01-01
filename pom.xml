@@ -38,7 +38,7 @@
         <archunit.version>1.5.1</archunit.version>
         <playwright.version>1.66.1</playwright.version>
         <dramafinder.version>2.4.0</dramafinder.version>
-        <jacoco.version>0.8.15</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
 
         <jspecify.version>1.0.1</jspecify.version>
         <errorprone.version>2.54.0</errorprone.version>
