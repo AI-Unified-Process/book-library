@@ -27,7 +27,7 @@
         <vaadin.version>25.4.1</vaadin.version>
         <line-awesome.version>2.1.0</line-awesome.version>
 
-        <jooq.version>3.21.6</jooq.version>
+        <jooq.version>3.21.10</jooq.version>
         <jooq-spring.version>1.2.0</jooq-spring.version>
         <jooq-utilities.version>1.1.5</jooq-utilities.version>
         <vaadin-jooq.version>2.1.5</vaadin-jooq.version>
